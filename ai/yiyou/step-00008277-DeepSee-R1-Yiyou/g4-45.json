@@ -1,0 +1,17 @@
+{
+  "step": 8277,
+  "games": 61440,
+  "engine_sha256": "7e3ff608e03ff959930f44b33662e6ee8bacb1f6420e4f231ed22f8df17eaf06",
+  "file": "step-00008277.pt",
+  "sha256": "f4d3eb9febf896aea5812a4acc5bf1fdddbf79ab81a4ba27ec8109ab01b98e6e",
+  "tag": "DeepSee-R1-Yiyou",
+  "model_name": "DeepSee R1-伊优",
+  "model_version": "1.1.1",
+  "shape": [
+    256,
+    4,
+    4
+  ],
+  "dtype": "float16",
+  "ids_sha256": "bb75231ce516efe0eb8bc36fecdcdeb31752e6babd324c3e452e317aa0c3f5c1"
+}

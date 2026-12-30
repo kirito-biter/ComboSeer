@@ -1,0 +1,17 @@
+{
+  "step": 11826,
+  "games": 24219648,
+  "engine_sha256": "7e3ff608e03ff959930f44b33662e6ee8bacb1f6420e4f231ed22f8df17eaf06",
+  "file": "step-00011826.pt",
+  "sha256": "6a1a290040a0b6d2e6d93c883e1aebb667b89a8887213bc8590ca07f6ce654f9",
+  "tag": "DeepSee-R1-Balusi",
+  "model_name": "DeepSee R1-巴鲁斯",
+  "model_version": "1.0.1",
+  "shape": [
+    512,
+    6,
+    8
+  ],
+  "dtype": "float16",
+  "ids_sha256": "bb75231ce516efe0eb8bc36fecdcdeb31752e6babd324c3e452e317aa0c3f5c1"
+}

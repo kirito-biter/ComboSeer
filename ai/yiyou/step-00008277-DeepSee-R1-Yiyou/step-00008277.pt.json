@@ -1,0 +1,13 @@
+{
+  "step": 8277,
+  "games": 61440,
+  "engine_sha256": "7e3ff608e03ff959930f44b33662e6ee8bacb1f6420e4f231ed22f8df17eaf06",
+  "model_name": "DeepSee R1-伊优",
+  "model_version": "1.1.1",
+  "shape": [
+    256,
+    4,
+    4
+  ],
+  "dtype": "float16"
+}

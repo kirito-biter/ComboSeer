@@ -1,0 +1,13 @@
+{
+  "step": 11826,
+  "games": 24219648,
+  "engine_sha256": "7e3ff608e03ff959930f44b33662e6ee8bacb1f6420e4f231ed22f8df17eaf06",
+  "model_name": "DeepSee R1-巴鲁斯",
+  "model_version": "1.0.1",
+  "shape": [
+    512,
+    6,
+    8
+  ],
+  "dtype": "float16"
+}

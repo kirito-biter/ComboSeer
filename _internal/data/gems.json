@@ -1,0 +1,612 @@
+{
+  "schema": "combo-seer-gems-v1",
+  "notes": [
+    "宝石镶嵌在刻印上：每枚刻印最多镶嵌 1 颗宝石；同一枚刻印上，一代宝石与二代宝石互斥（已镶嵌一代则不能再镶嵌二代，反之亦然）。",
+    "一代宝石 Lv1-10；二代宝石 Lv1-5。",
+    "一代宝石：镶嵌有失败概率；二代宝石：镶嵌必定成功。",
+    "下列数值来自公开攻略（Bilibili 赛学必修5—宝石、赛尔号 | 一代刻印宝石、赛尔号 | 二代刻印宝石）；部分机制仍需游戏内实测复核。",
+    "2025 年后新增的强能、爆伤、真目、感染、竭力等二代宝石类型已列入 pending_review，尚未纳入可配置枚举，避免静默错算。"
+  ],
+  "sources": [
+    "https://www.bilibili.com/opus/831432825864454164",
+    "https://www.bilibili.com/opus/542502125235527393",
+    "https://www.bilibili.com/opus/778389748060258353",
+    "https://www.bilibili.com/video/BV1cFKZzcECc/"
+  ],
+  "generations": {
+    "1": {
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "socket_rule": "one_gem_per_inscription_exclusive_with_gen2"
+    },
+    "2": {
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "socket_rule": "one_gem_per_inscription_exclusive_with_gen1"
+    }
+  },
+  "types": [
+    {
+      "id": "g1_frost",
+      "generation": 1,
+      "name": "冻伤宝石",
+      "category": "异常",
+      "effect": "命中后{value}%概率令对手冻伤",
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30
+      ],
+      "unit": "%",
+      "effect_id": 14,
+      "pvp_only": false,
+      "engineId": 1
+    },
+    {
+      "id": "g1_burn",
+      "generation": 1,
+      "name": "烧伤宝石",
+      "category": "异常",
+      "effect": "命中后{value}%概率令对手烧伤",
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30
+      ],
+      "unit": "%",
+      "effect_id": 12,
+      "pvp_only": false,
+      "engineId": 2
+    },
+    {
+      "id": "g1_poison",
+      "generation": 1,
+      "name": "中毒宝石",
+      "category": "异常",
+      "effect": "命中后{value}%概率令对手中毒",
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30
+      ],
+      "unit": "%",
+      "effect_id": 11,
+      "pvp_only": false,
+      "engineId": 3
+    },
+    {
+      "id": "g1_atk",
+      "generation": 1,
+      "name": "物攻宝石",
+      "category": "强化",
+      "effect": "技能使用成功时{value}%概率自身攻击+1",
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        95
+      ],
+      "unit": "%",
+      "effect_id": 4,
+      "pvp_only": false,
+      "note": "Lv10=95% 已确认",
+      "engineId": 4
+    },
+    {
+      "id": "g1_spatk",
+      "generation": 1,
+      "name": "特攻宝石",
+      "category": "强化",
+      "effect": "技能使用成功时{value}%概率自身特攻+1",
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        95
+      ],
+      "unit": "%",
+      "effect_id": 4,
+      "pvp_only": false,
+      "note": "Lv10=95% 已确认",
+      "engineId": 5
+    },
+    {
+      "id": "g1_def",
+      "generation": 1,
+      "name": "物防宝石",
+      "category": "强化",
+      "effect": "技能使用成功时{value}%概率自身防御+1",
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        95
+      ],
+      "unit": "%",
+      "effect_id": 4,
+      "pvp_only": false,
+      "note": "Lv10=95% 已确认",
+      "engineId": 6
+    },
+    {
+      "id": "g1_spdef",
+      "generation": 1,
+      "name": "特防宝石",
+      "category": "强化",
+      "effect": "技能使用成功时{value}%概率自身特防+1",
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        95
+      ],
+      "unit": "%",
+      "effect_id": 4,
+      "pvp_only": false,
+      "note": "Lv10=95% 已确认",
+      "engineId": 7
+    },
+    {
+      "id": "g1_spd",
+      "generation": 1,
+      "name": "速度宝石",
+      "category": "强化",
+      "effect": "技能使用成功时{value}%概率自身速度+1",
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        95
+      ],
+      "unit": "%",
+      "effect_id": 4,
+      "pvp_only": false,
+      "note": "Lv10=95% 已确认",
+      "engineId": 8
+    },
+    {
+      "id": "g1_fixed",
+      "generation": 1,
+      "name": "固定伤害宝石",
+      "category": "伤害",
+      "effect": "额外增加{value}点固定伤害",
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30
+      ],
+      "unit": "点",
+      "effect_id": 29,
+      "pvp_only": false,
+      "engineId": 9
+    },
+    {
+      "id": "g1_crit",
+      "generation": 1,
+      "name": "致命一击宝石",
+      "category": "伤害",
+      "effect": "提升{value}%致命一击几率",
+      "note": "已按官方图鉴确认：Lv1-Lv10 为 0.8%~8%，按暴击率百分点加算",
+      "values": [
+        0.8,
+        1.6,
+        2.4,
+        3.2,
+        4,
+        4.8,
+        5.6,
+        6.4,
+        7.2,
+        8
+      ],
+      "unit": "%",
+      "effect_id": 543,
+      "pvp_only": false,
+      "engineId": 10
+    },
+    {
+      "id": "g1_tired",
+      "generation": 1,
+      "name": "疲惫宝石",
+      "category": "异常",
+      "effect": "命中时{value}%概率令对方疲惫2回合",
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "unit": "%",
+      "effect_id": 22,
+      "pvp_only": false,
+      "engineId": 11
+    },
+    {
+      "id": "g1_paralysis",
+      "generation": 1,
+      "name": "麻痹宝石",
+      "category": "异常",
+      "effect": "命中后{value}%概率令对方麻痹",
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "unit": "%",
+      "effect_id": 10,
+      "pvp_only": false,
+      "engineId": 12
+    },
+    {
+      "id": "g1_power",
+      "generation": 1,
+      "name": "威力宝石",
+      "category": "伤害",
+      "effect": "技能威力提升{value}点",
+      "values": [
+        1,
+        4,
+        7,
+        10,
+        14,
+        17,
+        20,
+        24,
+        27,
+        30
+      ],
+      "unit": "点",
+      "effect_id": 1402,
+      "pvp_only": false,
+      "note": "Lv1-10 对应 effect 1402-1411",
+      "engineId": 13
+    },
+    {
+      "id": "g2_pp_keep",
+      "generation": 2,
+      "name": "活力维持宝石",
+      "category": "PP",
+      "effect": "使用技能{value}%概率不消耗PP值",
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "unit": "%",
+      "effect_id": 1703,
+      "pvp_only": false,
+      "engineId": 14
+    },
+    {
+      "id": "g2_pp_drain",
+      "generation": 2,
+      "name": "活力消耗宝石",
+      "category": "PP",
+      "effect": "命中后{value}%概率降低对手所有PP值1点（仅PVP）",
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "unit": "%",
+      "effect_id": 1704,
+      "pvp_only": true,
+      "engineId": 15
+    },
+    {
+      "id": "g2_pp_restore",
+      "generation": 2,
+      "name": "活力恢复宝石",
+      "category": "PP",
+      "effect": "命中后{value}%概率恢复自身所有PP值1点",
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "unit": "%",
+      "effect_id": 1705,
+      "pvp_only": false,
+      "engineId": 16
+    },
+    {
+      "id": "g2_chase",
+      "generation": 2,
+      "name": "追命宝石",
+      "category": "伤害",
+      "effect": "命中后若造成的攻击伤害为0，吸取对手最大体力{value}%（仅PVP）",
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "unit": "%",
+      "effect_id": null,
+      "pvp_only": true,
+      "engineId": 17
+    },
+    {
+      "id": "g2_reverse",
+      "generation": 2,
+      "name": "逆命宝石",
+      "category": "伤害",
+      "effect": "本次攻击微弱对手时{value}%概率变为普通",
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "unit": "%",
+      "effect_id": null,
+      "pvp_only": false,
+      "engineId": 18
+    },
+    {
+      "id": "g2_lethal",
+      "generation": 2,
+      "name": "绝命宝石",
+      "category": "伤害",
+      "effect": "本次攻击克制对手时伤害提升{value}%（仅PVP）",
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "unit": "%",
+      "effect_id": null,
+      "pvp_only": true,
+      "engineId": 19
+    },
+    {
+      "id": "g2_truedmg",
+      "generation": 2,
+      "name": "真实伤害宝石",
+      "category": "伤害",
+      "effect": "命中后附加{value}点真实伤害",
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "unit": "点",
+      "effect_id": null,
+      "pvp_only": false,
+      "engineId": 20
+    },
+    {
+      "id": "g2_blind",
+      "generation": 2,
+      "name": "失明宝石",
+      "category": "异常",
+      "effect": "命中后{value}%概率令对方失明（仅PVP）",
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "unit": "%",
+      "effect_id": null,
+      "pvp_only": true,
+      "engineId": 21
+    },
+    {
+      "id": "g2_daze",
+      "generation": 2,
+      "name": "失神宝石",
+      "category": "异常",
+      "effect": "命中后{value}%概率令对方失神（仅PVP）",
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "unit": "%",
+      "effect_id": null,
+      "pvp_only": true,
+      "engineId": 22
+    },
+    {
+      "id": "g2_ice",
+      "generation": 2,
+      "name": "冰封宝石",
+      "category": "异常",
+      "effect": "命中后{value}%概率令对方冰封（仅PVP）",
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "unit": "%",
+      "effect_id": null,
+      "pvp_only": true,
+      "engineId": 23
+    },
+    {
+      "id": "g2_burn",
+      "generation": 2,
+      "name": "焚烬宝石",
+      "category": "异常",
+      "effect": "命中后{value}%概率令对方焚烬（仅PVP）",
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "unit": "%",
+      "effect_id": null,
+      "pvp_only": true,
+      "engineId": 24
+    },
+    {
+      "id": "g2_gale",
+      "generation": 2,
+      "name": "疾风宝石",
+      "category": "先制",
+      "effect": "自身当前体力低于{value}时先制+1",
+      "values": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "unit": "点",
+      "effect_id": null,
+      "pvp_only": false,
+      "engineId": 25
+    },
+    {
+      "id": "g2_thunder",
+      "generation": 2,
+      "name": "迅雷宝石",
+      "category": "先制",
+      "effect": "对手当前体力低于{value}时先制+1",
+      "values": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "unit": "点",
+      "effect_id": null,
+      "pvp_only": false,
+      "engineId": 26
+    }
+  ],
+  "pending_review": [
+    {
+      "name": "强能宝石",
+      "generation": 2,
+      "note": "2025 年公开攻略提及，效果与分级待核"
+    },
+    {
+      "name": "爆伤宝石",
+      "generation": 2,
+      "note": "2025 年公开攻略提及，效果与分级待核"
+    },
+    {
+      "name": "真目宝石",
+      "generation": 2,
+      "note": "2025 年公开攻略提及，效果与分级待核"
+    },
+    {
+      "name": "感染宝石",
+      "generation": 2,
+      "note": "2025 年公开攻略提及，效果与分级待核"
+    },
+    {
+      "name": "竭力宝石",
+      "generation": 2,
+      "note": "2025 年公开攻略提及，效果与分级待核"
+    }
+  ]
+}

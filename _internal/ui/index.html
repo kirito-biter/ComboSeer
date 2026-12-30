@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComboSeer · 赛尔模拟对战与复盘</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">C</div>
+      <div><div class="brand-name">ComboSeer</div><div class="brand-sub">赛尔模拟对战与复盘</div></div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-btn active" data-view="config">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M4 17h6M14 5v4M10 15v4M18 12h2M2 12h14"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        配置室
+      </button>
+      <button class="nav-btn" data-view="battle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4l7 7-7 9M19 4l-7 7 7 9"/></svg>
+        对战
+        <span class="nav-tag" id="nav-battle-tag">AI</span>
+      </button>
+      <button class="nav-btn" data-view="replay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>
+        复盘
+        <span class="nav-tag" id="nav-replay-tag">0</span>
+      </button>
+    </nav>
+    <div class="sidebar-foot">
+      <div><span class="dot"></span>本地规则引擎</div>
+      <div id="foot-roster">注册精灵 — 只</div>
+      <div>离线运行 · 不连接官方游戏</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="top-title" id="top-title">配置室</div><div class="top-sub" id="top-sub">构建阵容、校验合法配置</div></div>
+      <div class="top-spacer"></div>
+      <div id="top-actions" class="row"></div>
+    </header>
+
+    <!-- ============ 配置室 ============ -->
+    <section class="view active" id="view-config">
+      <div class="config-grid">
+        <div class="panel">
+          <div class="panel-head">精灵图鉴 <span class="sub" id="roster-count-label"></span></div>
+          <div class="roster-tools">
+            <div class="row">
+              <input type="text" id="pet-search" placeholder="搜索名称 / 编号…" class="grow">
+              <select id="type-filter" style="width:92px"></select>
+            </div>
+          </div>
+          <div class="roster-grid" id="roster-grid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">出战阵容</div>
+          <div class="team-tabs">
+            <button class="team-tab active" data-team="A">阵容 A · 蓝方</button>
+            <button class="team-tab team-b" data-team="B">阵容 B · 红方</button>
+          </div>
+          <div class="team-meta" id="team-meta"></div>
+          <div class="team-slots" id="team-slots"></div>
+          <div class="team-presets" id="team-presets"></div>
+        </div>
+
+        <div class="panel editor">
+          <div class="panel-head">配置编辑 <span class="sub" id="editor-sub"></span></div>
+          <div id="editor-body" style="flex:1;min-height:0;display:flex;flex-direction:column;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 对战 ============ -->
+    <section class="view" id="view-battle">
+      <div id="battle-root" style="height:100%;min-height:0"></div>
+    </section>
+
+    <!-- ============ 复盘 ============ -->
+    <section class="view" id="view-replay">
+      <div class="replay-grid">
+        <div class="panel history-panel">
+          <div class="panel-head">对局记录 <span class="sub" id="history-count"></span></div>
+          <div class="history-list" id="history-list"></div>
+        </div>
+        <div class="replay-main" id="replay-main">
+          <div class="replay-empty">还没有选择对局<br>完成一局对战后，会自动保存在这里</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+<div class="loading-mask" id="loading-mask"><div class="loading-box"><div class="spinner"></div><span id="loading-text">正在计算…</span></div></div>
+<script src="app.js"></script>
+</body>
+</html>
